@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portfolio Hạnh Vy</title>
+<meta name="claude:search" content="Trang portfolio cá nhân của Nguyễn Mai Hạnh Vy, biên tập viên nội dung và social video cho các kênh giải trí. Nội dung gấp lại thành từng dòng, bấm vào dòng nào thì mở chi tiết dòng đó: chuyên môn, dự án âm nhạc và Tết, số liệu show, ba kênh fanpage, định dạng video và liên hệ. Có thanh timeline dính ở đầu trang dùng làm điều hướng, và một bảng mô phỏng quy trình rút khoảnh khắc từ tập show.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Bố cục: hero chia đôi, rồi mọi mục gấp thành dòng bấm để mở. Thanh timeline dính dưới nav vừa là điều hướng vừa là thước đo vị trí cuộn. */
+:root{
+  --paper:#F4EFE6; --panel:#FFFDF9; --panel-2:#EDE6D9;
+  --ink:#232B36; --ink-2:#5E6975; --ink-3:#95A0AB;
+  --line:#DED6C8; --line-2:#C8BEAC;
+  --accent:#DD5520; --accent-soft:#FAE5DA; --accent-ink:#8F3410;
+  --display:'Oswald',Impact,system-ui,sans-serif;
+  --body:'Be Vietnam Pro',system-ui,-apple-system,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#15171B; --panel:#1D2026; --panel-2:#242831;
+  --ink:#F0EDE6; --ink-2:#9BA5B0; --ink-3:#6B7480;
+  --line:#2A2F37; --line-2:#3A414B;
+  --accent:#FF7A44; --accent-soft:#36200F; --accent-ink:#FFB08C;
+  color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --paper:#15171B; --panel:#1D2026; --panel-2:#242831;
+  --ink:#F0EDE6; --ink-2:#9BA5B0; --ink-3:#6B7480;
+  --line:#2A2F37; --line-2:#3A414B;
+  --accent:#FF7A44; --accent-soft:#36200F; --accent-ink:#FFB08C;
+  color-scheme:dark;}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+h1,h2,h3{text-wrap:balance;margin:0}
+button{font:inherit}
+.wrap{max-width:1180px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;color:var(--ink-3);text-transform:uppercase;margin:0 0 12px;display:flex;align-items:center;gap:11px}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--line-2);flex:none}
+h2.st{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size:clamp(28px,4.4vw,44px);line-height:1.06}
+h2.st em{font-style:normal;color:var(--accent)}
+.sec{padding-block:clamp(38px,5.4vw,66px)}
+.lead{color:var(--ink-2);max-width:56ch;margin:14px 0 0}
+
+/* nav + scrubber */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:var(--paper)}
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--paper);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-block:13px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:19px}
+.brand span{color:var(--accent)}
+.clock{font-family:var(--mono);font-size:12px;color:var(--ink-3);display:flex;align-items:center;gap:7px}
+.rec{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+
+.scrub{position:sticky;top:calc(env(safe-area-inset-top,0px) + 51px);z-index:29;background:var(--paper);border-bottom:1px solid var(--line)}
+.scrub-in{display:flex;align-items:center;gap:14px;padding-block:9px}
+.scrub-now{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);white-space:nowrap;min-width:92px}
+.track{position:relative;flex:1;min-width:0;height:26px}
+.track-line{position:absolute;left:0;right:0;top:12px;height:2px;background:var(--line-2);border-radius:2px}
+.track-fill{position:absolute;left:0;top:12px;height:2px;background:var(--accent);border-radius:2px;width:0}
+.mk{position:absolute;top:6px;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;border:2px solid var(--line-2);background:var(--paper);padding:0;cursor:pointer}
+.mk:hover{border-color:var(--accent)}
+.mk[aria-current="true"]{border-color:var(--accent);background:var(--accent)}
+.mk-lab{position:absolute;top:26px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--ink-3);white-space:nowrap;display:none}
+@media (min-width:900px){.scrub-in{padding-bottom:26px}.mk-lab{display:block}}
+
+/* hero */
+.hero{display:grid;gap:clamp(26px,3.6vw,50px);grid-template-columns:minmax(0,1fr) minmax(0,470px);grid-template-areas:"a rig" "b rig";align-content:start;padding-block:clamp(32px,5vw,62px)}
+.ha{grid-area:a}.hb{grid-area:b}.hrig{grid-area:rig}
+.pill{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line-2);border-radius:999px;padding:5px 13px;font-family:var(--mono);font-size:11.5px;color:var(--ink-2);margin-bottom:20px}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--accent);display:block}
+.hello{font-family:var(--mono);font-size:12.5px;color:var(--ink-2);margin:0 0 10px}
+.hello b{color:var(--ink);font-weight:500}
+h1{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(42px,7.6vw,86px);line-height:.96}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{max-width:44ch;color:var(--ink-2);margin:22px 0 0}
+.lede strong{color:var(--ink);font-weight:600}
+.cta{display:flex;gap:11px;flex-wrap:wrap;margin-top:24px}
+.btn{font-family:var(--mono);font-size:12.5px;padding:10px 20px;border-radius:999px;text-decoration:none;border:1px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer}
+.btn.fill{background:var(--ink);color:var(--paper)}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.fill:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+
+.panel{position:relative;background:var(--panel);border:1px solid var(--line-2);border-radius:14px;padding:clamp(13px,1.9vw,20px)}
+.br{position:absolute;width:12px;height:12px;border:2px solid var(--ink);pointer-events:none}
+.br.tl{top:-1px;left:-1px;border-right:0;border-bottom:0;border-radius:4px 0 0 0}
+.br.tr{top:-1px;right:-1px;border-left:0;border-bottom:0;border-radius:0 4px 0 0}
+.br.bl{bottom:-1px;left:-1px;border-right:0;border-top:0;border-radius:0 0 0 4px}
+.br.brr{bottom:-1px;right:-1px;border-left:0;border-top:0;border-radius:0 0 4px 0}
+.p-head,.p-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:11px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.p-head{margin-bottom:11px}
+.p-foot{margin-top:11px;border-top:1px solid var(--line);padding-top:10px}
+#picked{color:var(--accent)}
+.cv-box{position:relative;width:100%;aspect-ratio:1/0.86}
+#stage{width:100%;height:100%;display:block}
+.pbtn{font-family:var(--mono);font-size:11px;background:transparent;border:1px solid var(--line-2);color:var(--ink-2);border-radius:999px;padding:3px 11px;cursor:pointer}
+.pbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line)}
+.stat{background:var(--paper);padding:20px 18px}
+.stat b{display:block;font-family:var(--display);font-weight:600;font-size:clamp(26px,3.2vw,38px);line-height:1;font-variant-numeric:tabular-nums}
+.stat span{font-family:var(--mono);font-size:11px;color:var(--ink-3);display:block;margin-top:7px}
+
+/* accordion */
+.list{margin-top:22px;border-top:1px solid var(--line)}
+.item{border-bottom:1px solid var(--line)}
+.ihead{width:100%;background:transparent;border:0;text-align:left;padding:18px 0;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start;color:inherit}
+.ihead:hover .it{color:var(--accent)}
+.ikey{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:6px}
+.it{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size:clamp(19px,2.3vw,26px);line-height:1.12;display:block}
+.isum{display:block;color:var(--ink-2);font-size:14.5px;margin:7px 0 0;max-width:62ch}
+.iright{display:flex;align-items:center;gap:14px;padding-top:2px}
+.imeta{font-family:var(--mono);font-size:11px;color:var(--ink-3);white-space:nowrap}
+.plus{width:26px;height:26px;border:1px solid var(--line-2);border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:14px;color:var(--ink-2);flex:none}
+.ihead[aria-expanded="true"] .plus{background:var(--accent);border-color:var(--accent);color:#fff}
+.ihead[aria-expanded="true"] .it{color:var(--accent)}
+.ibody{padding:0 0 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,38px)}
+.ibody p{color:var(--ink-2);font-size:15px;margin:0}
+.ibody p+p{margin-top:12px}
+.sub{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.blk+.blk{margin-top:20px}
+.pillars{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.pillars li{font-size:14px;color:var(--ink-2);padding-left:20px;position:relative}
+.pillars li::before{content:"";position:absolute;left:0;top:10px;width:11px;height:1px;background:var(--accent)}
+.figs{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.fig{border:1px solid var(--line);border-radius:10px;padding:9px 13px;min-width:112px;background:var(--panel)}
+.fig b{display:block;font-family:var(--display);font-weight:600;font-size:21px;line-height:1;font-variant-numeric:tabular-nums}
+.fig span{font-family:var(--mono);font-size:10px;color:var(--ink-3)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:1px solid var(--line-2);border-radius:999px;padding:6px 13px;font-size:13px;color:var(--ink-2)}
+.chip.on{background:var(--accent-soft);border-color:transparent;color:var(--accent-ink)}
+.lnk{display:inline-block;font-family:var(--mono);font-size:11.5px;text-decoration:none;border:1px solid var(--line-2);border-radius:999px;padding:5px 12px;color:var(--ink-2);margin:10px 8px 0 0}
+.lnk:hover{border-color:var(--accent);color:var(--accent)}
+
+/* about / experience */
+.two{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(26px,4vw,56px)}
+.about p{color:var(--ink-2);max-width:58ch}
+.about p+p{margin-top:14px}
+.job{padding:15px 0;border-bottom:1px solid var(--line)}
+.job:first-of-type{border-top:1px solid var(--line)}
+.job .when{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+.job h3{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size:20px;line-height:1.14;margin-top:3px}
+.job .co{font-size:13.5px;color:var(--accent);font-weight:500}
+
+/* contact */
+.cts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:24px}
+.ct{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.ct span{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);letter-spacing:.12em;text-transform:uppercase}
+.ct b{display:block;font-size:16.5px;font-weight:600;margin:8px 0 12px;word-break:break-word}
+.copy{font-family:var(--mono);font-size:11px;background:transparent;border:1px solid var(--line-2);color:var(--ink-2);border-radius:999px;padding:5px 12px;cursor:pointer;text-decoration:none;display:inline-block}
+.copy:hover{border-color:var(--accent);color:var(--accent)}
+footer{border-top:1px solid var(--line);padding-block:24px}
+.foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+.name{font-family:var(--mono);font-size:14px;color:var(--ink-2);margin:16px 0 0;letter-spacing:.02em}
+.ph{border:1px dashed var(--line-2);border-radius:10px;padding:18px;display:grid;place-items:center;min-height:88px;background:var(--panel);margin-top:12px}
+.ph span{font-family:var(--mono);font-size:11px;color:var(--ink-3);text-align:center;letter-spacing:.04em;line-height:1.5}
+.shows{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:22px}
+.show{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.show .figs{margin-top:0}
+.show .fig{border-color:var(--line-2);flex:1}
+.note{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin:14px 0 0;line-height:1.6}
+
+@media (max-width:980px){
+  .hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "rig" "b"}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .ibody{grid-template-columns:minmax(0,1fr)}
+  .ihead{grid-template-columns:minmax(0,1fr) auto}
+  .imeta{display:none}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <div class="brand">Hanh <span>Vy</span></div>
+    <div class="clock"><span class="rec" aria-hidden="true"></span><span id="clock">00:00:00</span></div>
+  </div>
+</header>
+
+<div class="scrub">
+  <div class="wrap scrub-in">
+    <span class="scrub-now" id="now">ABOUT</span>
+    <div class="track" id="track">
+      <div class="track-line"></div>
+      <div class="track-fill" id="fill"></div>
+    </div>
+  </div>
+</div>
+
+<main>
+<section class="wrap hero">
+  <div class="ha">
+    <p class="hello">Content Editor</p>
+    <h1>Port<em>folio</em></h1>
+    <p class="name">Nguyen Mai Hanh Vy</p>
+  </div>
+
+  <div class="hrig">
+    <div class="panel">
+      <span class="br tl"></span><span class="br tr"></span><span class="br bl"></span><span class="br brr"></span>
+      <div class="p-head">
+        <span id="stage-label">ĐANG RÀ SOÁT</span>
+        <span>QUY TRÌNH LÀM VIỆC</span>
+      </div>
+      <div class="cv-box">
+        <canvas id="stage" role="img" aria-label="Sơ đồ: thanh timeline của một tập show chạy từ đầu đến cuối, ba đoạn khoảnh khắc sáng lên khi đầu đọc đi qua, tương ứng ba thẻ meme-able, romantic và relatable. Bên dưới là một dải riêng cho tin tức giải trí, các ô ngày sáng lên rải rác khi có tin nóng."></canvas>
+      </div>
+      <div class="p-foot">
+        <span id="tc">00:00:00 / 01:34:00</span>
+        <button class="pbtn" id="pbtn" type="button">Tạm dừng</button>
+        <span id="picked">ĐÃ CHỌN 0/3</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hb">
+    <p class="lede">Vy là biên tập viên kiêm quản trị viên, xem kênh fanpage như đứa con tinh thần của mình.</p>
+    <div class="cta">
+      <a class="btn fill" href="#du-an">Project Highlights</a>
+      <a class="btn" href="#lien-he">Liên hệ</a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap sec" id="gioi-thieu">
+  <p class="eyebrow">About</p>
+  <div class="two">
+    <div class="about">
+      <h2 class="st">Xin chào <em>ai đó!</em></h2>
+      <p style="margin-top:18px">Rất cảm ơn bạn đã dành thời gian xem qua chiếc portfolio nhỏ này.</p>
+      <p>Mình là một biên tập viên với gần 2 năm kinh nghiệm, luôn hào hứng với những điều mới mẻ, yêu thích năng lượng tích cực và những khoảnh khắc hài hước trong cuộc sống.</p>
+      <p>Đây là nơi mình gói ghém một ít dự án, một chút sáng tạo và tất cả tâm huyết.</p>
+      <div class="ph" style="margin-top:22px"><span>Ảnh chân dung (trang 1 Canva)</span></div>
+    </div>
+    <div>
+      <p class="eyebrow">Kinh nghiệm</p>
+      <article class="job">
+        <div class="when">T9/2024 - Nay</div>
+        <h3>Project Management Executive</h3>
+        <p class="co">MCV Group</p>
+      </article>
+      <article class="job">
+        <div class="when">T1/2024 – T6/2024</div>
+        <h3>Content Marketing (Part-time)</h3>
+        <p class="co">Công Ty Cổ Phần Giải Pháp Nền Tảng Số (VDS)</p>
+      </article>
+
+      <p class="eyebrow" style="margin-top:26px">Kỹ năng</p>
+      <div class="chips">
+        <span class="chip on">Adobe Photoshop</span>
+        <span class="chip on">Canva</span>
+        <span class="chip on">Adobe Premiere</span>
+        <span class="chip on">CapCut PC</span>
+      </div>
+      <ul class="pillars" style="margin-top:12px">
+        <li>Content Social: Dựng content plan; Quản lý nội dung đăng tải</li>
+        <li>Lên ý tưởng, viết kịch bản video, brief design</li>
+      </ul>
+
+      <p class="eyebrow" style="margin-top:26px">Học vấn</p>
+      <p style="margin:0;color:var(--ink-2)">Trường Đại học Tài chính - Marketing</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap sec" id="chuyen-mon">
+  <p class="eyebrow">About my work</p>
+  <h2 class="st">About my <em>work</em></h2>
+  <div class="chips" style="margin-top:18px">
+    <span class="chip on">Content Plan</span>
+    <span class="chip on">Social Media Content</span>
+    <span class="chip on">Video Editing</span>
+  </div>
+  <div class="two" style="margin-top:22px">
+    <div class="about">
+      <p>Mình bắt đầu yêu thích nội dung và phát triển kỹ năng thông qua các dự án liên quan đến âm nhạc và show giải trí tại công ty. Qua mỗi dự án, mình dần nhận ra rằng giá trị của nội dung không chỉ nằm ở sự sáng tạo, mà còn ở khả năng chạm đến cảm xúc của người xem và truyền tải đúng thông điệp.</p>
+    </div>
+    <div class="about">
+      <p>Với những gì đang có, mình mong muốn tìm kiếm cơ hội để được va chạm nhiều hơn. Mình hy vọng có thể biến những ý tưởng sáng tạo thành nội dung ý nghĩa, giúp thương hiệu đến gần hơn với khách hàng một cách tự nhiên và chân thành.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap sec" id="du-an">
+  <p class="eyebrow">Project highlights</p>
+  <h2 class="st">Project <em>highlights</em></h2>
+
+  <div class="list" data-acc>
+    <div class="item">
+      <button class="ihead" type="button" aria-expanded="true" aria-controls="b-ep">
+        <span>
+          <span class="ikey">Project highlights</span>
+          <span class="it">EP Sun Song - Tăng Phúc</span>
+          <span class="isum">Project truyền thông EP SUN SONG – Nghệ sĩ Tăng Phúc!</span>
+        </span>
+        <span class="iright"><span class="imeta">01 THÁNG</span><span class="plus" aria-hidden="true">+</span></span>
+      </button>
+      <div class="ibody" id="b-ep">
+        <div>
+          <p>EP SUN SONG gồm 5 bài hát và ra mắt cuối tháng 6. Đây là một dự án âm nhạc rất đáng nhớ mà Vy có cơ hội phối hợp cùng team thực hiện trong suốt 01 tháng.</p>
+          <p>Sau quá trình brainstorm, cả team đã thống nhất phát triển content plan xoay quanh 5 Content Pillars chính:</p>
+          <ul class="pillars">
+            <li>Gây tò mò</li>
+            <li>Sự lột xác trong âm nhạc &amp; chuyên môn nghệ sĩ (focus EP)</li>
+            <li>Nghệ thuật và dụng ý MV “Sài Gòn Ai Đó Nói Chia Tay” (Focus MV)</li>
+            <li>Trend hát dưới mưa</li>
+            <li>Sự đồng điệu với bài hát (Focus non-fan)</li>
+          </ul>
+          <div class="figs">
+            <div class="fig"><b>1.8M+</b><span>VIEWS</span></div>
+            <div class="fig"><b>45K</b><span>REACTS</span></div>
+            <div class="fig"><b>19M</b><span>VIEWS #SUNSONG</span></div>
+            <div class="fig"><b>2.2M</b><span>VIEWS #THENEWBEGINNING</span></div>
+            <div class="fig"><b>2.8M</b><span>VIEWS #THEINNERVOICE</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="blk">
+            <p class="sub">Content plan</p>
+            <div class="ph"><span>Ảnh bảng content plan (trang 5 Canva)</span></div>
+          </div>
+          <div class="blk">
+            <p class="sub">Social media content</p>
+            <p>Đây là các meme content do Vy tự lên ý tưởng và thiết kế social post. Tư liệu là khoảnh khắc nhỏ từ bài phỏng vấn và góc nhìn khác từ clip tạo trend của nghệ sĩ, từ đó sẽ đem đến cảm giác bình dị, gần gũi để kéo gần khoảng cách và tăng tương tác tự nhiên với khán giả.</p>
+            <div class="ph"><span>Ảnh 3 meme post (trang 6 Canva)</span></div>
+          </div>
+          <div class="blk">
+            <p class="sub">Video editing</p>
+            <p>Bằng cách chắt lọc thông tin về nghệ sĩ và lồng ghép nhẹ nhàng với điểm nhấn của EP lần này, Vy đã lên ý tưởng nội dung và edit video hoàn chỉnh theo sát direction của Content Plan. Mục tiêu mang đến góc nhìn gần gũi để người xem hiểu hơn về nghệ sĩ, đồng thời tạo nhận diện cho sản phẩm mới.</p>
+            <div class="ph"><span>Ảnh / video (trang 7 Canva)</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <button class="ihead" type="button" aria-expanded="false" aria-controls="b-tet">
+        <span>
+          <span class="ikey">Project highlights</span>
+          <span class="it">Một Năm Mới Như Hoa</span>
+          <span class="isum">Dự án Tết 2026: Một Năm Mới Như Hoa – C-ROT, hogan &amp; kenji</span>
+        </span>
+        <span class="iright"><span class="imeta">TẾT 2026</span><span class="plus" aria-hidden="true">+</span></span>
+      </button>
+      <div class="ibody" id="b-tet" hidden>
+        <div>
+          <p>Ở dự án này, Vy tham gia xuyên suốt từ khâu lên ý tưởng, quay dựng MV cho đến xây dựng plan phát hành, truyền thông và trực tiếp thiết kế các ấn phẩm social media.</p>
+          <p>Đây là một cột mốc rất giá trị khi Vy có cơ hội được trực tiếp "chạm tay" vào mọi khâu từ sản xuất đến truyền thông.</p>
+        </div>
+        <div>
+          <div class="ph"><span>Ảnh dự án Tết (trang 8 Canva)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap sec" id="show">
+  <p class="eyebrow">Experience highlights</p>
+  <h2 class="st">Experience <em>highlights</em></h2>
+  <p class="lead">Đây là những con số Vy đạt được khi tham gia các dự án truyền thông cho show giải trí, với vai trò chọn lọc và khai thác những khoảnh khắc đắt giá nhằm thúc đẩy thảo luận, tăng tương tác và lan tỏa hình ảnh tích cực của dàn cast đến khán giả.</p>
+
+  <div class="shows">
+    <div class="show">
+      <div class="figs">
+        <div class="fig"><b>36M+</b><span>VIEWS</span></div>
+        <div class="fig"><b>600+</b><span>POSTS</span></div>
+      </div>
+    </div>
+    <div class="show">
+      <div class="figs">
+        <div class="fig"><b>50M+</b><span>VIEWS</span></div>
+        <div class="fig"><b>300+</b><span>POSTS</span></div>
+      </div>
+    </div>
+    <div class="show">
+      <div class="figs">
+        <div class="fig"><b>50M+</b><span>VIEWS</span></div>
+        <div class="fig"><b>300+</b><span>POSTS</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="note">Số liệu riêng các kênh mình chịu trách nhiệm trong 3 tháng phát sóng (07/2026 - 10/2026)</p>
+
+  <div class="chips" style="margin-top:24px">
+    <span class="chip on">Meme-able Moment</span>
+    <span class="chip on">Romantic moment</span>
+    <span class="chip on">Relatable content</span>
+  </div>
+</section>
+
+<section class="wrap sec" id="kenh">
+  <p class="eyebrow">Social media channels</p>
+  <h2 class="st">Social media <em>channels</em></h2>
+  <ul class="pillars" style="margin-top:16px">
+    <li>Khai thác, chọn lọc các khoảnh khắc đắt giá (highlights/moments) từ show giải trí và biên tập thành video ngắn nhằm thu hút người xem và thúc đẩy thảo luận.</li>
+    <li>Tìm kiếm source, tổng hợp thông tin và lên ý tưởng kịch bản tin tức giải trí ngắn gọn.</li>
+  </ul>
+
+  <div class="list" data-acc>
+    <div class="item">
+      <button class="ihead" type="button" aria-expanded="true" aria-controls="b-ubgd">
+        <span>
+          <span class="ikey">Social media channels</span>
+          <span class="it">Ủa Bài Gì Đây</span>
+          <span class="isum">79,346 followers · 76.2M views (01/8/2026 - 31/10/2026)</span>
+        </span>
+        <span class="iright"><span class="imeta">FACEBOOK</span><span class="plus" aria-hidden="true">+</span></span>
+      </button>
+      <div class="ibody" id="b-ubgd">
+        <div>
+          <div class="figs">
+            <div class="fig"><b>79,346</b><span>FOLLOWERS · LIFETIME</span></div>
+            <div class="fig"><b>76.2M</b><span>VIEWS</span></div>
+            <div class="fig"><b>37M</b><span>3-SECOND VIEWS</span></div>
+            <div class="fig"><b>1.8M</b><span>CONTENT INTERACTIONS</span></div>
+            <div class="fig"><b>17137d 8h</b><span>WATCH TIME</span></div>
+            <div class="fig"><b>10,672,655</b><span>VIEWERS</span></div>
+          </div>
+          <a class="lnk" href="https://www.facebook.com/UaBaiGiDay">facebook.com/UaBaiGiDay</a>
+        </div>
+        <div>
+          <div class="ph"><span>Ảnh insight kênh (trang 11 Canva)</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <button class="ihead" type="button" aria-expanded="false" aria-controls="b-wm">
+        <span>
+          <span class="ikey">Social media channels</span>
+          <span class="it">WeMelody</span>
+          <span class="isum">59,383 followers · 35.4M views (01/8/2026 - 31/10/2026)</span>
+        </span>
+        <span class="iright"><span class="imeta">FACEBOOK · TIKTOK</span><span class="plus" aria-hidden="true">+</span></span>
+      </button>
+      <div class="ibody" id="b-wm" hidden>
+        <div>
+          <div class="figs">
+            <div class="fig"><b>59,383</b><span>FOLLOWERS · LIFETIME</span></div>
+            <div class="fig"><b>35.4M</b><span>VIEWS</span></div>
+            <div class="fig"><b>17.3M</b><span>3-SECOND VIEWS</span></div>
+            <div class="fig"><b>896.7K</b><span>CONTENT INTERACTIONS</span></div>
+            <div class="fig"><b>8775d 17h</b><span>WATCH TIME</span></div>
+            <div class="fig"><b>6,443,368</b><span>VIEWERS</span></div>
+          </div>
+          <a class="lnk" href="https://www.facebook.com/WeMelody">facebook.com/WeMelody</a>
+          <a class="lnk" href="https://www.tiktok.com/@wemelody.wn">tiktok.com/@wemelody.wn</a>
+        </div>
+        <div>
+          <div class="ph"><span>Ảnh insight kênh (trang 12 Canva)</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <button class="ihead" type="button" aria-expanded="false" aria-controls="b-wt">
+        <span>
+          <span class="ikey">Social media channels</span>
+          <span class="it">WeTunes</span>
+          <span class="isum">Trang 13 trong Canva đang để trống, chưa có số liệu.</span>
+        </span>
+        <span class="iright"><span class="imeta">FACEBOOK · TIKTOK</span><span class="plus" aria-hidden="true">+</span></span>
+      </button>
+      <div class="ibody" id="b-wt" hidden>
+        <div>
+          <a class="lnk" href="https://www.facebook.com/WeTunesWN">facebook.com/WeTunesWN</a>
+          <a class="lnk" href="https://www.tiktok.com/@wetunes.wn">tiktok.com/@wetunes.wn</a>
+        </div>
+        <div>
+          <div class="ph"><span>Số liệu &amp; ảnh insight — chưa có trong Canva</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap sec" id="video">
+  <p class="eyebrow">Social media video</p>
+  <h2 class="st">Social media <em>video</em></h2>
+
+  <div class="list" data-acc>
+    <div class="item">
+      <button class="ihead" type="button" aria-expanded="true" aria-controls="b-v1">
+        <span>
+          <span class="ikey">Social media video</span>
+          <span class="it">Show &amp; tin tức giải trí</span>
+          <span class="isum">Tổng hợp moments hài hước · Moment hài hước · Tin tức giải trí · Tóm tắt nhanh chuỗi tin tức giải trí</span>
+        </span>
+        <span class="iright"><span class="imeta">TRANG 14</span><span class="plus" aria-hidden="true">+</span></span>
+      </button>
+      <div class="ibody" id="b-v1">
+        <div>
+          <ul class="pillars">
+            <li>Tổng hợp moments hài hước</li>
+            <li>Moment hài hước</li>
+            <li>Tin tức giải trí</li>
+            <li>Tóm tắt nhanh chuỗi tin tức giải trí</li>
+          </ul>
+        </div>
+        <div>
+          <div class="ph"><span>5 ảnh thumbnail video (trang 14 Canva)</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <button class="ihead" type="button" aria-expanded="false" aria-controls="b-v2">
+        <span>
+          <span class="ikey">Social media video</span>
+          <span class="it">Video lyrics &amp; lyric post</span>
+          <span class="isum">Vì Thương Nhau Quá · Trái Tim Quả Cảm</span>
+        </span>
+        <span class="iright"><span class="imeta">TRANG 15</span><span class="plus" aria-hidden="true">+</span></span>
+      </button>
+      <div class="ibody" id="b-v2" hidden>
+        <div>
+          <ul class="pillars">
+            <li>Video lyrics Vì Thương Nhau Quá (OST Ai Thương Ai Mến)</li>
+            <li>Lyric post Trái Tim Quả Cảm (Theme Song Chiến Sĩ Quả Cảm)</li>
+          </ul>
+        </div>
+        <div>
+          <div class="ph"><span>Ảnh sản phẩm (trang 15 Canva)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap sec" id="lien-he">
+  <p class="eyebrow">Liên hệ</p>
+  <h2 class="st">Liên <em>hệ</em></h2>
+  <div class="cts">
+    <div class="ct">
+      <span>Email</span>
+      <b id="v-mail">nmhv29@gmail.com</b>
+      <button class="copy" type="button" data-copy="v-mail">Sao chép</button>
+    </div>
+    <div class="ct">
+      <span>Điện thoại</span>
+      <b id="v-tel">0986952436</b>
+      <button class="copy" type="button" data-copy="v-tel">Sao chép</button>
+    </div>
+    <div class="ct">
+      <span>Học vấn</span>
+      <b>Trường Đại học Tài chính - Marketing</b>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>NGUYEN MAI HANH VY · CONTENT EDITOR</span>
+    <span id="foot-time">SERVER TIME 00:00:00</span>
+  </div>
+</footer>
+<style>section[id]{scroll-margin-top:118px}</style>
+<script>
+(function(){
+"use strict";
+var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches,TAU=Math.PI*2;
+function pad2(n){return (n<10?"0":"")+n}
+function css(n){return getComputedStyle(document.body).getPropertyValue(n).trim()}
+
+/* đồng hồ */
+var ck=document.getElementById("clock"),ft=document.getElementById("foot-time");
+function tick(){var d=new Date(),s=pad2(d.getHours())+":"+pad2(d.getMinutes())+":"+pad2(d.getSeconds());
+  if(ck)ck.textContent=s; if(ft)ft.textContent="SERVER TIME "+s;}
+tick();setInterval(tick,1000);
+
+/* sao chép */
+Array.prototype.forEach.call(document.querySelectorAll(".copy[data-copy]"),function(b){
+  b.addEventListener("click",function(){
+    var src=document.getElementById(b.getAttribute("data-copy"));if(!src)return;
+    var txt=src.textContent.trim(),old=b.textContent;
+    function done(m){b.textContent=m;setTimeout(function(){b.textContent=old},1600)}
+    function sel(){try{var r=document.createRange();r.selectNodeContents(src);
+      var s=window.getSelection();s.removeAllRanges();s.addRange(r)}catch(e){}}
+    try{navigator.clipboard.writeText(txt).then(function(){done("Đã chép")},function(){sel();done("Nhấn Ctrl+C")})}
+    catch(e){sel();done("Nhấn Ctrl+C")}
+  });
+});
+
+/* gấp / mở */
+Array.prototype.forEach.call(document.querySelectorAll("[data-acc] .ihead"),function(h){
+  var body=document.getElementById(h.getAttribute("aria-controls")),plus=h.querySelector(".plus");
+  function paint(){var on=h.getAttribute("aria-expanded")==="true";
+    if(body)body.hidden=!on; if(plus)plus.textContent=on?"−":"+";}
+  paint();
+  h.addEventListener("click",function(){
+    h.setAttribute("aria-expanded",h.getAttribute("aria-expanded")==="true"?"false":"true");paint();
+  });
+});
+
+/* thanh timeline điều hướng */
+var SEC=[["gioi-thieu","ABOUT"],["chuyen-mon","MY WORK"],["du-an","PROJECTS"],["show","EXPERIENCE"],["kenh","CHANNELS"],["video","VIDEO"],["lien-he","LIÊN HỆ"]];
+var track=document.getElementById("track"),fill=document.getElementById("fill"),now=document.getElementById("now"),marks=[];
+SEC.forEach(function(s,i){
+  var pct=SEC.length>1?(i/(SEC.length-1))*100:0;
+  var b=document.createElement("button");
+  b.type="button";b.className="mk";b.style.left=pct+"%";b.setAttribute("aria-label","Tới mục "+s[1]);
+  var l=document.createElement("span");l.className="mk-lab";l.textContent=s[1];b.appendChild(l);
+  b.addEventListener("click",function(){
+    var el=document.getElementById(s[0]);
+    if(el)el.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
+  });
+  track.appendChild(b);marks.push({el:b,pct:pct,id:s[0],label:s[1]});
+});
+var ticking=false;
+function onScroll(){
+  if(ticking)return;ticking=true;
+  requestAnimationFrame(function(){
+    ticking=false;
+    var line=window.scrollY+140,act=0;
+    for(var i=0;i<marks.length;i++){
+      var el=document.getElementById(marks[i].id);
+      if(el&&el.getBoundingClientRect().top+window.scrollY<=line)act=i;
+    }
+    if(window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-4)act=marks.length-1;
+    fill.style.width=marks[act].pct+"%";
+    now.textContent=marks[act].label;
+    marks.forEach(function(m,i){m.el.setAttribute("aria-current",i===act?"true":"false")});
+  });
+}
+window.addEventListener("scroll",onScroll,{passive:true});
+window.addEventListener("resize",onScroll);onScroll();
+
+/* bảng quy trình */
+var cv=document.getElementById("stage");if(!cv)return;
+var ctx=cv.getContext("2d"),S=0,H=0;
+var CLIPS=[{l:"MEME-ABLE",b:[0.88,0.54,0.70]},{l:"ROMANTIC",b:[0.64,0.90,0.46]},{l:"RELATABLE",b:[0.76,0.42,0.84]}];
+var SEG=[[0.14,0.23],[0.42,0.51],[0.70,0.80]];
+var DAYS=22,HOT=[3,6,7,12,16,20],TOTAL=5640,SCAN=9000,HOLD=2600,CYCLE=SCAN+HOLD;
+
+function size(){var d=Math.min(2,window.devicePixelRatio||1),r=cv.getBoundingClientRect();
+  S=Math.max(240,r.width);H=Math.max(200,r.height);
+  cv.width=Math.round(S*d);cv.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);}
+function rr(x,y,w,h,r){r=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function hms(s){return pad2(Math.floor(s/3600))+":"+pad2(Math.floor(s%3600/60))+":"+pad2(Math.floor(s%60))}
+function mono(px){return "500 "+px.toFixed(1)+"px 'JetBrains Mono', monospace"}
+
+function draw(p,got,act,np){
+  var ink=css("--ink"),ink3=css("--ink-3"),line=css("--line"),line2=css("--line-2"),
+      acc=css("--accent"),soft=css("--accent-soft"),panel=css("--panel");
+  ctx.clearRect(0,0,S,H);
+  ctx.textBaseline="alphabetic";
+  var pad=S*0.045,gap=S*0.028,cw=(S-2*pad-2*gap)/3,cy=H*0.04,chh=H*0.33;
+
+  for(var i=0;i<3;i++){
+    var cx=pad+i*(cw+gap),on=got[i],live=act===i;
+    ctx.fillStyle=on?soft:panel;rr(cx,cy,cw,chh,9);ctx.fill();
+    ctx.strokeStyle=on?acc:line2;ctx.lineWidth=on?2:1;rr(cx,cy,cw,chh,9);ctx.stroke();
+    var bx=cx+cw*0.12,by=cy+chh*0.24,bh=Math.max(3,chh*0.085),bgp=bh*0.8;
+    for(var b=0;b<3;b++){
+      ctx.fillStyle=on?acc:line2;ctx.globalAlpha=on?0.85-b*0.18:0.72-b*0.17;
+      rr(bx,by+b*(bh+bgp),(cw*0.76)*CLIPS[i].b[b],bh,bh/2);ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    ctx.font=mono(Math.max(7.5,S*0.0215));ctx.fillStyle=on?acc:ink3;
+    ctx.fillText(CLIPS[i].l,cx+cw*0.12,cy+chh*0.86);
+    if(live){ctx.strokeStyle=acc;ctx.lineWidth=1;ctx.globalAlpha=0.5;
+      rr(cx-4,cy-4,cw+8,chh+8,12);ctx.stroke();ctx.globalAlpha=1;}
+  }
+
+  var tw=S-2*pad,bt=H*0.505,bh2=H*0.082;
+  ctx.font=mono(Math.max(7.5,S*0.0215));ctx.fillStyle=ink3;
+  ctx.fillText("TIMELINE TẬP SHOW",pad,H*0.465);
+  ctx.strokeStyle=line;ctx.lineWidth=1;
+  for(var t=0;t<=40;t++){var tx=pad+tw*(t/40),tall=(t%5===0);
+    ctx.beginPath();ctx.moveTo(tx,bt-(tall?H*0.026:H*0.013));ctx.lineTo(tx,bt);ctx.stroke();}
+  ctx.fillStyle=panel;rr(pad,bt,tw,bh2,5);ctx.fill();
+  ctx.strokeStyle=line2;ctx.lineWidth=1;rr(pad,bt,tw,bh2,5);ctx.stroke();
+  for(var g=0;g<3;g++){
+    var sx=pad+tw*SEG[g][0],sw=tw*(SEG[g][1]-SEG[g][0]);
+    ctx.fillStyle=got[g]?acc:line2;ctx.globalAlpha=got[g]?1:0.42;
+    rr(sx,bt+2,sw,bh2-4,3);ctx.fill();ctx.globalAlpha=1;
+  }
+  if(p!==null){var px=pad+tw*p;
+    ctx.strokeStyle=ink;ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(px,bt-H*0.035);ctx.lineTo(px,bt+bh2+H*0.018);ctx.stroke();
+    ctx.fillStyle=ink;ctx.beginPath();ctx.arc(px,bt-H*0.035,Math.max(2.5,S*0.009),0,TAU);ctx.fill();}
+
+  var ny=H*0.735,nh=H*0.072,ng=Math.max(2,S*0.006),nw=(tw-(DAYS-1)*ng)/DAYS,hot=0;
+  ctx.font=mono(Math.max(7,S*0.0205));ctx.fillStyle=ink3;
+  ctx.fillText("TIN TỨC · LUỒNG RIÊNG, THEO NGÀY",pad,H*0.695);
+  for(var d=0;d<DAYS;d++){
+    var dx=pad+d*(nw+ng),filled=np>(d+0.5)/DAYS,isHot=HOT.indexOf(d)>=0;
+    if(filled&&isHot)hot++;
+    ctx.fillStyle=filled?(isHot?acc:line2):panel;
+    ctx.globalAlpha=filled?(isHot?1:0.55):1;
+    rr(dx,isHot?ny:ny+nh*0.26,nw,isHot?nh:nh*0.48,2.5);ctx.fill();ctx.globalAlpha=1;
+    if(!filled){ctx.strokeStyle=line;ctx.lineWidth=1;
+      rr(dx,isHot?ny:ny+nh*0.26,nw,isHot?nh:nh*0.48,2.5);ctx.stroke();}
+  }
+  ctx.font=mono(Math.max(7,S*0.0205));ctx.fillStyle=hot?acc:ink3;
+  var lab=hot+" TIN NÓNG";ctx.fillText(lab,S-pad-ctx.measureText(lab).width,H*0.695);
+}
+
+var tc=document.getElementById("tc"),pk=document.getElementById("picked"),
+    lb=document.getElementById("stage-label"),pb=document.getElementById("pbtn"),raf=null,t0=null;
+function st(p){var got=[false,false,false],a=-1;
+  for(var i=0;i<3;i++){if(p>=SEG[i][1])got[i]=true;if(p>=SEG[i][0]&&p<SEG[i][1])a=i;}
+  return {got:got,act:a};}
+function frame(ts){
+  if(t0===null)t0=ts;
+  var e=(ts-t0)%CYCLE,p,s,np;
+  if(e<SCAN){p=e/SCAN;s=st(p);np=Math.min(1,e/(SCAN*0.82));
+    tc.textContent=hms(p*TOTAL)+" / "+hms(TOTAL);
+    lb.textContent=s.act>=0?"ĐANG CẮT":"ĐANG RÀ SOÁT";
+    lb.style.color=s.act>=0?css("--accent"):"";
+    draw(p,s.got,s.act,np);
+  }else{s={got:[true,true,true],act:-1};
+    tc.textContent=hms(TOTAL)+" / "+hms(TOTAL);
+    lb.textContent="ĐÃ CHỌN XONG";lb.style.color=css("--accent");
+    draw(null,s.got,-1,1);}
+  pk.textContent="ĐÃ CHỌN "+s.got.filter(Boolean).length+"/3";
+  raf=requestAnimationFrame(frame);
+}
+function still(){draw(null,[true,true,true],-1,1);
+  tc.textContent=hms(TOTAL)+" / "+hms(TOTAL);pk.textContent="ĐÃ CHỌN 3/3";
+  lb.textContent="ĐÃ CHỌN XONG";lb.style.color=css("--accent");}
+function go(){if(raf===null){raf=requestAnimationFrame(frame);pb.textContent="Tạm dừng"}}
+function halt(){if(raf!==null){cancelAnimationFrame(raf);raf=null;pb.textContent="Chạy lại"}}
+pb.addEventListener("click",function(){if(raf===null){t0=null;go()}else halt()});
+
+size();
+window.addEventListener("resize",function(){size();if(raf===null)still()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(raf===null)still()});
+still();
+if(reduce)pb.textContent="Chạy";else go();
+})();
+</script>
+</body>
+</html>
